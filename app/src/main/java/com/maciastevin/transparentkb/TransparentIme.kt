@@ -79,6 +79,10 @@ class TransparentIme : InputMethodService() {
         return root
     }
 
+    // Android goes full screen by default in landscape on small screens, which
+    // ignores the no-resize settings below. Always stay docked.
+    override fun onEvaluateFullscreenMode(): Boolean = false
+
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
         if (::keysArea.isInitialized) buildKeys()
